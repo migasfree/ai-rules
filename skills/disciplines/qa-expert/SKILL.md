@@ -1,8 +1,8 @@
 ---
 name: QA & Testing Architect (Skill)
-version: 2.2.0
+version: 2.3.0
 description: Specialized module for Quality Assurance, Testing Strategy, and Test Automation patterns. Standards for Unit, Integration, and E2E testing.
-last_modified: 2026-03-27
+last_modified: 2026-12-04
 triggers: [test, pytest, unittest, mock, spy, stub, e2e, integration test, coverage, tdd, cypress, playwright]
 dependencies: [security-expert, output-standard-expert]
 ---
@@ -30,6 +30,7 @@ Engineer meaningful quality gates:
 2. **Stability Engineering**: Eliminate non-deterministic (flaky) tests through polling and async-await patterns.
 3. **Synthetic Data Management**: Design robust factories to generate valid, sanitized test data.
 4. **Coverage & Contract**: Verify that implementation meets the documented API contracts and business logic edge cases.
+5. **EGM Quality Gate**: For non-trivial features, refactors, or security-sensitive changes, mandate an adversarial, unpolluted verification pass (via EGM subagent such as `egm-codebase-details`) to detect silent regressions, mock mismatches, and edge-case omissions before finalizing.
 
 ## 🛑 Pillar 4: Critical Constraints & Hard Stops
 
@@ -46,6 +47,7 @@ Before writing any test, you MUST execute this reasoning chain:
 2. **Isolation Check**: "Can this test run in parallel with 100 others without conflict?"
 3. **Deterministic Audit**: "Does this test depend on the current time or random state? (Mock it)."
 4. **Value Check**: "Does this test verify a meaningful business requirement or just implementation details?"
+5. **Multi-Perspective Verification (EGM)**: "Did an unpolluted review pass (subagent/EGM) inspect the diff for mock blindness, untracked side-effects, or false positive test passes?"
 
 ---
 *End of QA & Testing Architect Skill Definition.*
